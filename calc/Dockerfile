@@ -1,0 +1,12 @@
+FROM ubuntu:latest
+
+RUN apt-get update && apt-get install -y \
+    openjdk-17-jre \
+    xauth \
+    && rm -rf /var/lib/apt/lists/*
+
+ENV DISPLAY=host.docker.internal:0
+
+COPY calc.jar .
+
+CMD ["java", "-jar", "calc.jar"]
